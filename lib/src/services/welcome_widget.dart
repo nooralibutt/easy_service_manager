@@ -149,20 +149,19 @@ class _WelcomeWidgetState extends State<WelcomeWidget> {
               fit: BoxFit.contain,
               loadingBuilder:
                   (BuildContext context, Widget child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Center(
-                      child: CircularProgressIndicator.adaptive(
-                        value: loadingProgress.expectedTotalBytes != null
-                            ? loadingProgress.cumulativeBytesLoaded.toDouble() /
-                                  (loadingProgress.expectedTotalBytes
-                                          ?.toDouble() ??
-                                      1)
-                            : null,
-                      ),
-                    );
-                  },
+                if (loadingProgress == null) return child;
+                return Center(
+                  child: CircularProgressIndicator.adaptive(
+                    value: loadingProgress.expectedTotalBytes != null
+                        ? loadingProgress.cumulativeBytesLoaded.toDouble() /
+                            (loadingProgress.expectedTotalBytes?.toDouble() ??
+                                1)
+                        : null,
+                  ),
+                );
+              },
               errorBuilder:
-                  widget.errorBuilder ?? (_, _, _) => SizedBox.shrink(),
+                  widget.errorBuilder ?? (_, __, ___) => SizedBox.shrink(),
             )
           : Image.asset(widget.iconPath!, width: double.infinity),
     );
