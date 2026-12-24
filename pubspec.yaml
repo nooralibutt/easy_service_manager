@@ -9,7 +9,7 @@ environment:
 
 dependencies:
   app_tracking_transparency: ^2.0.7
-  easy_ads_flutter: ^26.3.13
+  easy_ads_flutter: ^26.3.14
   flutter:
     sdk: flutter
   flutter_local_notifications: ^23.2.0
